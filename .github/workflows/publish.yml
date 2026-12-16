@@ -9,7 +9,6 @@ on:
     paths:
       - '.github/workflows/publish.yml'
       - 'build_rules.py'
-      - 'sources.yaml'
 
 permissions:
   contents: write

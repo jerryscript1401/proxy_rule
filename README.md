@@ -1,10 +1,10 @@
 # Proxy Rule
 
-GitHub Actions 定时拉取上游，生成 Mihomo 和 Surge 规则集。默认清单包含 AmazonCN、Privacy 和 Google。
+GitHub Actions 根据仓库变量 `RULE_SOURCES` 定时拉取上游，生成 Mihomo 和 Surge 规则集。
 
 ## 设置上游
 
-编辑 [sources.yaml](sources.yaml)，或在仓库 **Settings → Secrets and variables → Actions → Variables** 新建 **RULE_SOURCES**，把相同格式的完整 YAML 清单粘贴进去。变量有值时覆盖文件。可以在 **Actions → Publish rules → Run workflow** 立即构建。
+在仓库 **Settings → Secrets and variables → Actions → Variables** 新建 **RULE_SOURCES**，粘贴完整的 YAML 清单。变量为空时，构建会提示配置变量，并保留上次发布的规则。修改变量后，可以在 **Actions → Publish rules → Run workflow** 立即构建。
 
 ```yaml
 amazon-cn:

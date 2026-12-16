@@ -23,7 +23,6 @@ from proxy_manager.rule_import import (
     surge_text_rule,
 )
 
-MANIFEST = Path(__file__).with_name("sources.yaml")
 INPUT_FORMATS = {"auto", "mihomo", "surge"}
 OUTPUT_FORMATS = {"mihomo", "surge"}
 USER_AGENT = "proxy-rule/1.0"
@@ -36,10 +35,12 @@ ADBLOCK_MODIFIER = re.compile(r"\^?\$(?:important|badfilter)$")
 
 
 def load_sources():
-    override = os.environ.get("RULE_SOURCES", "").strip()
-    sources = yaml.safe_load(override or MANIFEST.read_text(encoding="utf-8"))
+    raw_sources = os.environ.get("RULE_SOURCES", "").strip()
+    if not raw_sources:
+        raise ValueError("Set the GitHub Actions repository variable RULE_SOURCES before publishing")
+    sources = yaml.safe_load(raw_sources)
     if not isinstance(sources, dict) or not sources:
-        raise ValueError("sources.yaml or RULE_SOURCES must contain at least one named source")
+        raise ValueError("RULE_SOURCES must be a YAML mapping with at least one named source")
     return sources
 
 
