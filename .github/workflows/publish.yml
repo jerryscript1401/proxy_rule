@@ -24,9 +24,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out sources
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
       - name: Check out Proxy Manager rule parser
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           repository: jerryscript1401/proxy-manager
           ref: 7d92395b1241bd34ee216e766209106eb6fca3df
