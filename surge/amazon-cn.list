@@ -1,7 +1,9 @@
-# Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AmazonCN/AmazonCN.list
-# Converted by proxy_rule.
-# License: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/LICENSE
-# License copy: ../licenses/amazon-cn.txt
+# NAME: AmazonCN
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# UPDATED: 2024-01-08 16:03:00
+# DOMAIN-SUFFIX: 47
+# TOTAL: 47
 DOMAIN-SUFFIX,a2z.org.cn
 DOMAIN-SUFFIX,aboutamazon.cn
 DOMAIN-SUFFIX,alexafund.cn
