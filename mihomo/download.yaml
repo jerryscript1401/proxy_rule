@@ -1,0 +1,11 @@
+# Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Download/Download.list
+# Converted by proxy_rule.
+# License: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/LICENSE
+# License copy: ../licenses/download.txt
+payload:
+- "DOMAIN-SUFFIX,qbittorrent.org"
+- "DOMAIN-KEYWORD,aria2"
+- "DOMAIN-KEYWORD,thunder"
+- "DOMAIN-KEYWORD,xlliveud"
+- "DOMAIN-KEYWORD,xunlei"
+- "DOMAIN-KEYWORD,yunpan"

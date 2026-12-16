@@ -1,0 +1,12 @@
+# Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Bahamut/Bahamut.list
+# Converted by proxy_rule.
+# License: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/LICENSE
+# License copy: ../licenses/bahamut.txt
+payload:
+- "DOMAIN,bahamut.akamaized.net"
+- "DOMAIN-SUFFIX,bahamut.com.tw"
+- "DOMAIN-SUFFIX,digicert.com"
+- "DOMAIN-SUFFIX,gamer.com.tw"
+- "DOMAIN-SUFFIX,gvt1.com"
+- "DOMAIN-SUFFIX,hinet.net"
+- "DOMAIN-SUFFIX,viblast.com"
