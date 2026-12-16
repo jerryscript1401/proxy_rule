@@ -1,0 +1,68 @@
+name: Publish rules
+
+on:
+  schedule:
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish.yml'
+      - 'build_rules.py'
+      - 'sources.yaml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-rules
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v5
+      - name: Check out Proxy Manager rule parser
+        uses: actions/checkout@v5
+        with:
+          repository: jerryscript1401/proxy-manager
+          ref: 7d92395b1241bd34ee216e766209106eb6fca3df
+          path: .proxy-manager
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build rule sets
+        env:
+          RULE_SOURCES: ${{ vars.RULE_SOURCES }}
+          PYTHONPATH: .proxy-manager
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python build_rules.py --output "$RUNNER_TEMP/built-rules"
+      - name: Commit generated rules
+        shell: bash
+        run: |
+          worktree="$RUNNER_TEMP/published-rules"
+          published_ref=$(git ls-remote origin refs/heads/published)
+          if [[ -n "$published_ref" ]]; then
+            git fetch --no-tags origin refs/heads/published
+            git worktree add --detach "$worktree" FETCH_HEAD
+          else
+            git worktree add --detach "$worktree" HEAD
+            git -C "$worktree" switch --orphan published
+          fi
+          rm -rf -- "$worktree/mihomo" "$worktree/surge" "$worktree/licenses"
+          cp -R "$RUNNER_TEMP/built-rules/." "$worktree/"
+          git -C "$worktree" add --all
+          if git -C "$worktree" diff --cached --quiet; then
+            echo "Published rules are up to date."
+            exit 0
+          fi
+          git -C "$worktree" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Publish generated rule sets"
+          git -C "$worktree" push origin HEAD:refs/heads/published
